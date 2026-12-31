@@ -63,6 +63,8 @@ const works = [
   "Asian type poster 2","Brand identity 2","Observational sketch","Car graphic 3","Charcoal drawing 2",
   "Car photograph 1","Asian type poster 3","Brand identity 3","Sketchbook page","Car photograph 2"
 ].map(title => ({ title, src: "", size: "Height x width", materials: "Materials or software", date: "2026" }));
+works[1].src = "images/white-lotus.png";
+works[1].title = "White Lotus";
 
 const $ = id => document.getElementById(id);
 const art = w => w.src ? `<img class="art" src="${w.src}" alt="${w.title}" draggable="false">` : `<div class="art">Add image</div>`;
@@ -99,7 +101,7 @@ function draw(){
   cards.forEach((c, i) => {
     const d = wrap(i - pos), turn = d * 2 * Math.PI / n;
     const r = W * .42, z = Math.cos(turn);
-    c.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(turn) * r}px,${z * H * .2}px,${(z - 1) * r}px) rotateY(${turn}rad) scale(${W < 600 ? .35 : .45})`;
+    c.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(turn) * r}px,${z * H * .2}px,${(z - 1) * r}px) rotateY(${turn}rad) scale(${W < 600 ? .45 : .55})`;
     c.style.zIndex = Math.round(20 + z * 10);
     c.style.opacity = .65 + z * .35;
     c.classList.toggle("front", Math.abs(d) < .5);
