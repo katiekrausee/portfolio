@@ -65,6 +65,25 @@ const works = [
 ].map(title => ({ title, src: "", size: "Height x width", materials: "Materials or software", date: "2026" }));
 works[1].src = "images/white-lotus.png";
 works[1].title = "White Lotus";
+works[1].size = "1350 x 1080 px";
+works[1].materials = "Canva, Adobe Photoshop, Image from Pexels.com";
+works[1].date = "2026";
+works[0].src = "images/importexpo-concept.png";
+works[0].title = "ImportExpo Concept";
+works[0].size = "1350 x 1080 px";
+works[0].materials = "Own photo, Adobe Photoshop. Unoffical mockup for ImportExpo 2027.";
+works[0].date = "2026";
+works[2].src = "images/brand1.png";
+works[2].extra = ["images/brand2.png", "images/brand3.png"];
+works[2].title = "Midori Cafe";
+works[2].size = "1350 x 1080 px";
+works[2].materials = "Canva";
+works[2].date = "2026";
+works[10].src = "images/lambo1.jpeg";
+works[10].title = "After Dark";
+works[10].size = "2048 x 1375 px";
+works[10].materials = "Digital photography, edited in Adobe Lightroom";
+works[10].date = "2026";
 
 const $ = id => document.getElementById(id);
 const art = w => w.src ? `<img class="art" src="${w.src}" alt="${w.title}" draggable="false">` : `<div class="art">Add image</div>`;
@@ -72,8 +91,11 @@ const n = works.length;
 let pos = 0;
 
 function open(w){
-  $("detail").innerHTML = `${w.src ? `<img src="${w.src}" alt="${w.title}">` : ""}<h2>${w.title}</h2><p>${w.size}<br>${w.materials}<br>${w.date}</p>`;
+  const pics = [w.src, ...(w.extra || [])].filter(Boolean);
+  const imgs = pics.map(p => `<img src="${p}" alt="${w.title}" style="margin-bottom:16px">`).join("");
+  $("detail").innerHTML = `${imgs}<h2>${w.title}</h2><p>${w.size}<br>${w.materials}<br>${w.date}</p>`;
   $("view").showModal();
+  $("view").scrollTop = 0;
 }
 
 const cards = works.map((w, i) => {
