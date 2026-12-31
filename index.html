@@ -33,11 +33,11 @@ dialog{margin:auto;width:min(94vw,900px);max-height:92vh;padding:20px;border:2px
 dialog::backdrop{background:#000d}
 dialog img{max-width:100%;max-height:65vh;display:block;margin:auto}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
-h1{left:0;right:0;top:42%;transform:translateY(-50%);z-index:20;text-align:center;font-size:clamp(40px,8vw,120px)}
+h1{left:0;right:0;top:44%;transform:translateY(-50%);z-index:20;text-align:center;font-size:clamp(40px,8vw,100px)}
 </style>
 </head>
 <body>
-<header><strong>Katie Krause</strong><nav><a href="#work">Work</a><a href="#about">About</a></nav></header>
+<header><strong>Katie Krause <span style="color:var(--accent)">07.</span></strong><nav><a href="#work">Work</a><a href="#about">About</a></nav></header>
 
 <main id="stage" aria-label="Featured work carousel">
   <h1>Katie<br>Krause</h1>
@@ -83,6 +83,16 @@ works[10].title = "After Dark";
 works[10].size = "2048 x 1375 px";
 works[10].materials = "Digital photography, Sony A6100, 30mm f/1.4, edited in Adobe Lightroom";
 works[10].date = "2026";
+works[4].src = "images/charcoal.jpg";
+works[4].title = "Still Life";
+works[4].size = "24 x 18 in";
+works[4].materials = "Subtractive charcoal drawing on paper";
+works[4].date = "2026";
+works[5].src = "images/minimalist.png";
+works[5].title = "Find Your Flow";
+works[5].size = "1350 x 1080 px";
+works[5].materials = "Canva, Google Gemini for text planning";
+works[5].date = "2026";
 
 const $ = id => document.getElementById(id);
 const art = w => w.src ? `<img class="art" src="${w.src}" alt="${w.title}" draggable="false">` : `<div class="art">Add image</div>`;
@@ -119,12 +129,13 @@ function wrap(d){ return ((d % n) + n + n / 2) % n - n / 2; }
 
 function draw(){
   const s = $("stage"), W = s.clientWidth, H = s.clientHeight;
+  const size = Math.min(.6, H / 1100); // front card size
   cards.forEach((c, i) => {
     const d = wrap(i - pos), turn = d * 2 * Math.PI / n;
-    const r = W * .42, z = Math.cos(turn);
-    c.style.transform = `translate(-50%,-50%) perspective(1200px) translate3d(${Math.sin(turn) * r}px,${z * H * .23 - H * .08}px,${(z - 1) * r}px) rotateY(${turn}rad) scale(${W < 600 ? .35 : .52})`;
-    c.style.zIndex = Math.round(20 + z * 10);
-    c.style.opacity = .65 + z * .35;
+    const x = Math.sin(turn), z = Math.cos(turn), depth = (z + 1) / 2;
+    c.style.transform = `translate(-50%,-50%) translate(${x * W * .42}px,${z * H * .25}px) skewY(${-x * 8}deg) scale(${size * (.4 + .6 * depth)})`;
+    c.style.zIndex = Math.round(10 + depth * 20);
+    c.style.opacity = .45 + .55 * depth;
     c.classList.toggle("front", Math.abs(d) < .5);
   });
 }
